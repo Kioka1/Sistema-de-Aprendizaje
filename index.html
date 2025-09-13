@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Matemáticas para Segundo de Secundaria</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f0f0f0;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+        /* Menú Horizontal */
+        .horizontal-menu {
+            background-color: #007BFF;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        .horizontal-menu a {
+            float: left;
+            display: flex;
+            align-items: center;
+            color: #FFFF00;
+            text-align: center;
+            padding: 14px 20px;
+            text-decoration: none;
+            font-size: 18px;
+        }
+        .horizontal-menu a i {
+            margin-right: 8px;
+        }
+        .horizontal-menu a:hover {
+            background-color: #0056b3;
+        }
+        /* Menú Vertical */
+        .vertical-menu {
+            width: 200px;
+            background-color: #6f42c1;
+            height: 100%;
+            position: fixed;
+            top: 50px;
+            left: 0;
+            overflow-x: hidden;
+            padding-top: 20px;
+        }
+        .vertical-menu a {
+            padding: 10px 15px;
+            text-decoration: none;
+            font-size: 16px;
+            color: #F0F0F0;
+            display: flex;
+            align-items: center;
+        }
+        .vertical-menu a i {
+            margin-right: 10px;
+        }
+        .vertical-menu a:hover {
+            background-color: #5a32a3;
+        }
+        /* Contenido Principal */
+        .content {
+            margin-left: 220px;
+            margin-top: 60px;
+            padding: 20px;
+            flex: 1;
+            overflow-y: auto;
+        }
+        .section {
+            display: none;
+            background-color: #E8ECEF;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .section.active {
+            display: block;
+        }
+        h2 {
+            color: #333;
+        }
+        .exercise {
+            margin: 15px 0;
+            padding: 10px;
+            background-color: #f9f9f9;
+            border-left: 4px solid #DC3545;
+            display: flex;
+            align-items: center;
+        }
+        .exercise span {
+            margin-right: 10px;
+            font-size: 20px;
+        }
+        input[type="number"], input[type="text"] {
+            padding: 8px;
+            margin: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            padding: 8px 16px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #canvas-container {
+            margin-top: 20px;
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.2/p5.min.js"></script>
+</head>
+<body>
+    <!-- Menú Horizontal -->
+    <div class="horizontal-menu">
+        <a href="#" onclick="showSection('home')"><i class="fas fa-home"></i> Inicio</a>
+        <a href="#" onclick="showSection('algebra')"><i class="fas fa-calculator"></i> Álgebra</a>
+        <a href="#" onclick="showSection('geometry')"><i class="fas fa-ruler"></i> Geometría</a>
+        <a href="#" onclick="showSection('reasoning')"><i class="fas fa-puzzle-piece"></i> Razonamiento</a>
+        <a href="#" onclick="showSection('statistics')"><i class="fas fa-chart-bar"></i> Estadística</a>
+    </div>
+
+    <!-- Menú Vertical -->
+    <div class="vertical-menu">
+        <a href="#" onclick="showSection('home')"><i class="fas fa-book-open"></i> Bienvenida</a>
+        <a href="#" onclick="showSection('algebra')"><i class="fas fa-square-root-alt"></i> Ecuaciones Simples</a>
+        <a href="#" onclick="showSection('geometry')"><i class="fas fa-drafting-compass"></i> Sistema Cartesiano</a>
+        <a href="#" onclick="showSection('reasoning')"><i class="fas fa-brain"></i> Problemas Lógicos</a>
+        <a href="#" onclick="showSection('statistics')"><i class="fas fa-poll"></i> Estadística Básica</a>
+    </div>
+
+    <!-- Contenido Principal -->
+    <div class="content">
+        <div id="home" class="section active">
+            <h2>Bienvenidos al Sistema de Matemáticas</h2>
+            <p>Este sistema está diseñado para estudiantes de segundo de secundaria. Explora los temas usando los menús horizontal y vertical. ¡Diviértete aprendiendo matemáticas!</p>
+        </div>
+
+        <div id="algebra" class="section">
+            <h2>Álgebra: Ecuaciones Simples</h2>
+            <div class="exercise">
+                <span>➕</span>
+                <p>1. Resuelve: 3x + 5 = 20. ¿Cuál es el valor de x?</p>
+                <input type="number" id="alg1">
+                <button onclick="checkAnswer('alg1', 5)">Verificar</button>
+                <p id="alg1-feedback"></p>
+            </div>
+            <div class="exercise">
+                <span>➖</span>
+                <p>2. Si 2y - 7 = 11, ¿cuál es el valor de y?</p>
+                <input type="number" id="alg2">
+                <button onclick="checkAnswer('alg2', 9)">Verificar</button>
+                <p id="alg2-feedback"></p>
+            </div>
+        </div>
+
+        <div id="geometry" class="section">
+            <h2>Geometría: Sistema Cartesiano</h2>
+            <p>Ubica el punto (3, 4) en el sistema cartesiano.</p>
+            <div id="canvas-container"></div>
+            <div class="exercise">
+                <span>📍</span>
+                <p>1. ¿En qué cuadrante está el punto (3, 4)?</p>
+                <input type="text" id="geo1">
+                <button onclick="checkAnswer('geo1', 'Primer cuadrante')">Verificar</button>
+                <p id="geo1-feedback"></p>
+            </div>
+        </div>
+
+        <div id="reasoning" class="section">
+            <h2>Razonamiento Matemático</h2>
+            <div class="exercise">
+                <span>🧠</span>
+                <p>1. Si Ana es mayor que Bea y Bea es mayor que Clara, ¿quién es la menor?</p>
+                <input type="text" id="reason1">
+                <button onclick="checkAnswer('reason1', 'Clara')">Verificar</button>
+                <p id="reason1-feedback"></p>
+            </div>
+            <div class="exercise">
+                <span>🏃</span>
+                <p>2. En una carrera, Luis llega antes que Juan, pero después de Pedro. ¿Quién llegó primero?</p>
+                <input type="text" id="reason2">
+                <button onclick="checkAnswer('reason2', 'Pedro')">Verificar</button>
+                <p id="reason2-feedback"></p>
+            </div>
+        </div>
+
+        <div id="statistics" class="section">
+            <h2>Estadística: Conceptos Básicos</h2>
+            <div class="exercise">
+                <span>📊</span>
+                <p>1. Calcula la media de los números: 4, 8, 6, 10, 2.</p>
+                <input type="number" id="stat1">
+                <button onclick="checkAnswer('stat1', 6)">Verificar</button>
+                <p id="stat1-feedback"></p>
+            </div>
+            <div class="exercise">
+                <span>📈</span>
+                <p>2. ¿Cuál es la mediana de los números: 3, 7, 1, 9, 5?</p>
+                <input type="number" id="stat2">
+                <button onclick="checkAnswer('stat2', 5)">Verificar</button>
+                <p id="stat2-feedback"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+        }
+
+        function checkAnswer(inputId, correctAnswer) {
+            const input = document.getElementById(inputId);
+            const feedback = document.getElementById(inputId + '-feedback');
+            const userAnswer = input.value.trim();
+            if (userAnswer == correctAnswer) {
+                feedback.textContent = '¡Correcto!';
+                feedback.style.color = 'green';
+            } else {
+                feedback.textContent = `Incorrecto. La respuesta correcta es ${correctAnswer}.`;
+                feedback.style.color = 'red';
+            }
+        }
+
+        // p5.js para el sistema cartesiano
+        function setup() {
+            let canvas = createCanvas(400, 400);
+            canvas.parent('canvas-container');
+        }
+
+        function draw() {
+            background(255);
+            // Dibujar ejes
+            stroke(0);
+            line(0, 200, 400, 200); // eje x
+            line(200, 0, 200, 400); // eje y
+            // Marcas en los ejes
+            for (let i = 0; i <= 400; i += 40) {
+                line(i, 195, i, 205); // marcas en x
+                line(195, i, 205, i); // marcas en y
+            }
+            // Dibujar punto (3, 4)
+            fill('red');
+            ellipse(200 + 3 * 40, 200 - 4 * 40, 10, 10);
+        }
+    </script>
+</body>
+</html>
